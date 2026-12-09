@@ -19,27 +19,27 @@ export const FeaturesSection = () => {
     },
     {
       icon: <LineChart className="w-8 h-8 text-rose-500" />,
-      title: "Smart Sales & Profit Analytics",
+      title: "AI Assistant & Analytics",
       description:
-        "Visualize your revenue, profits, and best-selling items instantly. Make faster decisions with easy-to-read dashboards and daily performance reports.",
+        "Ask \"how were sales today?\" in English or Urdu and get the answer with charts from your own records, plus dashboards and daily reports for every decision.",
     },
     {
       icon: <CloudCog className="w-8 h-8 text-green-500" />,
-      title: "Cloud Sync & Integrations",
+      title: "Cloud Sync & Google Drive Backup",
       description:
-        "Access your business anytime, anywhere simply open your browser or use our mobile app. Seamlessly sync with platforms for a fully connected workflow.",
+        "Sync every device in real time, and keep a daily backup in your own Google Drive, locked with your licence key, so your data survives even a lost or broken device.",
     },
     {
       icon: <Building2 className="w-8 h-8 text-purple-500" />,
       title: "Multi-Branch Management",
       description:
-        "Manage inventory, staff, and sales across multiple stores or warehouses from a single dashboard all in real-time.",
+        "Group your shops under one head office, open any branch from one computer, and keep each shop's stock, staff and prices apart.",
     },
     {
       icon: <Shield className="w-8 h-8 text-indigo-500" />,
       title: "Enterprise-Grade Security",
       description:
-        "Your data is protected with bank-level encryption, multi-user permissions, and daily encrypted backups giving you full control and peace of mind.",
+        "Encrypted local data, editable roles and permissions, a recycle bin for deleted records and daily encrypted backups give you full control and peace of mind.",
     },
     {
       icon: <Settings2 className="w-8 h-8 text-amber-500" />,
@@ -77,21 +77,21 @@ export const FeaturesSection = () => {
   return (
     <motion.section
       id="features"
-      className="py-20 w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] bg-background/80"
+      className="py-16 sm:py-20 w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] bg-background/80"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={containerVariants}
     >
       <div className="container max-w-[72rem] mx-auto px-4">
-        <motion.div className="text-center mb-16" variants={itemVariants}>
-          <h1
+        <motion.div className="text-center mb-10 sm:mb-16" variants={itemVariants}>
+          <h2
             id="features-heading"
-            className="text-4xl font-bold tracking-tight sm:text-5xl"
+            className="text-3xl font-bold tracking-tight sm:text-5xl"
           >
             Built for Business. Packed with Power.
-          </h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-foreground/80 max-w-2xl mx-auto">
             Whether you run a retail shop, wholesale business, or multi-branch
             operation BizStock gives you everything to manage stock, sales,
             reports, and more in one intuitive platform.
@@ -107,7 +107,7 @@ export const FeaturesSection = () => {
               key={index}
               variants={itemVariants}
               whileInView={{ scale: 1 }}
-              className="p-6 bg-background rounded-xl hover:shadow-xl hover:shadow-blue-500/50 transition-all duration-300 transform origin-center"
+              className="p-5 sm:p-6 bg-background rounded-xl hover:shadow-xl hover:shadow-blue-500/50 transition-all duration-300 transform origin-center"
             >
               <motion.div
                 className="mb-4"

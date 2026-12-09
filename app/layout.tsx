@@ -22,7 +22,7 @@ const geistMono = localFont({
 export const metadata: Metadata = {
 	title: "BizStock - Smart POS & Inventory Management",
 	description:
-		"BizStock is a fast, mobile-friendly POS and inventory system. Manage stock, sales, expenses, and invoices with real-time insights and WhatsApp sharing.",
+		"BizStock is a fast POS and inventory app for Windows and Android. Manage stock, sales and invoices, read supplier bills, ask the AI Assistant, and back up to Google Drive. Rs 2,500/month after a free 7-day trial.",
 	metadataBase: new URL("https://www.bizstock.net"),
 	openGraph: {
 		type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 		url: "https://www.bizstock.net",
 		title: "BizStock - Smart POS & Inventory Management",
 		description:
-			"All-in-one POS and inventory management solution with real-time reporting, barcode scanning, customer tracking, and WhatsApp invoice sharing.",
+			"All-in-one POS and inventory with an AI Assistant, supplier bill reading, Google Drive backup, multi-branch head office and WhatsApp invoices.",
 		siteName: "BizStock",
 		images: [
 			{
@@ -92,6 +92,11 @@ export const metadata: Metadata = {
 		"PDF Export",
 		"Mini Receipt Printer",
 		"Responsive POS System",
+		"AI Assistant",
+		"Google Drive Backup",
+		"Pharmacy POS",
+		"Lab Management",
+		"Multi-branch POS",
 		"BizStock",
 		"dragondevs",
 	],

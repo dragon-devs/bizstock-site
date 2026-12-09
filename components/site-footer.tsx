@@ -8,7 +8,10 @@ import { ArrowRight } from "lucide-react";
 export const SiteFooter = () => {
   const footerLinks = {
     Product: [
+      { name: "What's New", href: "/#whats-new", icon: ArrowRight },
       { name: "Features", href: "/#features", icon: ArrowRight },
+      { name: "Pricing", href: "/#pricing", icon: ArrowRight },
+      { name: "Download", href: "/#download", icon: ArrowRight },
       { name: "Testimonials", href: "/#testimonials", icon: ArrowRight },
       { name: "FAQ", href: "/#faq", icon: ArrowRight },
     ],
@@ -39,13 +42,13 @@ export const SiteFooter = () => {
       <div className="container max-w-[72rem] mx-auto px-6">
         {/* Top Grid */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-4 gap-8"
+          className="grid grid-cols-2 md:grid-cols-4 gap-8"
           variants={staggerChildren}
           initial="initial"
           animate="animate"
         >
           {/* Brand Section */}
-          <motion.div variants={fadeInUp}>
+          <motion.div variants={fadeInUp} className="col-span-2 md:col-span-1">
             <Link
               href="/"
               className="flex items-center mb-4 group hover:opacity-90 transition-all"
@@ -62,8 +65,8 @@ export const SiteFooter = () => {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              POS & Inventory solution for modern businesses to manage sales,
-              stock, and analytics all in one place.
+              POS & Inventory for modern businesses: sales, stock, an AI
+              Assistant and Google Drive backup, all in one app.
             </p>
           </motion.div>
 
@@ -138,7 +141,7 @@ export const SiteFooter = () => {
 
             {/* Policy Links */}
             <motion.div
-              className="flex flex-wrap justify-center md:justify-end gap-6"
+              className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2"
               variants={staggerChildren}
               initial="initial"
               animate="animate"

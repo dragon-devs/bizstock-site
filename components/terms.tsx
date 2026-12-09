@@ -61,7 +61,7 @@ export const TermsOfService = () => {
           Terms of Service
         </h1>
         <p className="text-foreground text-lg font-semibold tracking-tight">
-          Last updated: December 2, 2024
+          Last updated: December 9, 2026
         </p>
       </motion.div>
       <div className="flex flex-col gap-4 sm:gap-6">

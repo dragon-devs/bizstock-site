@@ -15,7 +15,9 @@ import {
   Smartphone,
   ShieldCheck,
   Wallet,
-  HeadphonesIcon
+  HeadphonesIcon,
+  Bot,
+  Cloud
 } from "lucide-react";
 
 interface FAQ {
@@ -31,8 +33,26 @@ export const FaqSection: React.FC = () => {
     {
       question: "Do you offer a free trial?",
       answer:
-        "Yes, we offer a 14-day free trial with full access to all features. No payment method required to start your trial.",
+        "Yes. Download Bizstock and start a free 7-day trial with every feature unlocked. No card needed, and everything you enter carries straight into your plan.",
       icon: HelpCircle
+    },
+    {
+      question: "How much does Bizstock cost?",
+      answer:
+        "The Business plan is Rs 2,500 per month and now includes Google Drive backup with your own Google account and extra AI Assistant credits. Running many branches or a distribution network? Contact us for an Enterprise deal.",
+      icon: Wallet
+    },
+    {
+      question: "What is the AI Assistant?",
+      answer:
+        "Ask your business questions in plain words, typed or spoken in English, Urdu or Roman Urdu, like \"how were sales today?\" or \"who owes me the most?\", and get answers from your own records with the figures and charts underneath. It only sees what each user's role allows and can never change your records.",
+      icon: Bot
+    },
+    {
+      question: "How does the Google Drive backup work?",
+      answer:
+        "Connect your Google account once under Settings → Backup. Every day your newest backup is copied to a \"Bizstock Backups\" folder in your Drive, locked with your licence key. Bizstock can only see the files it puts there, not your emails or photos.",
+      icon: Cloud
     },
     {
       question: "Can I manage inventory with barcodes and variants?",
@@ -73,7 +93,7 @@ export const FaqSection: React.FC = () => {
     {
       question: "Is BizStock mobile-friendly?",
       answer:
-        "Yes. The system is fully responsive and works seamlessly on phones, tablets, and desktops. The mobile interface is optimized for ease of use on smaller screens.",
+        "Yes. Bizstock runs on Windows computers and Android phones and tablets, with a phone layout built for one hand: tabs, search and the menu all sit within thumb's reach.",
       icon: Smartphone
     },
     {
@@ -135,7 +155,7 @@ export const FaqSection: React.FC = () => {
   return (
     <motion.section
       id="faq"
-      className="bg-background/90 w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] text-foreground/50 py-12"
+      className="bg-background/90 w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] text-foreground/50 py-12 scroll-mt-16"
 
       initial="hidden"
       whileInView="visible"
@@ -144,17 +164,17 @@ export const FaqSection: React.FC = () => {
     >
       <div className="container mx-auto px-4 max-w-5xl">
         {/* Header */}
-        <motion.div className="text-center mb-16" variants={itemVariants}>
-          <h2 className="text-foreground text-4xl font-bold mb-4 tracking-tight sm:text-5xl">
+        <motion.div className="text-center mb-10 sm:mb-16" variants={itemVariants}>
+          <h2 className="text-foreground text-3xl font-bold mb-4 tracking-tight sm:text-5xl">
             Frequently Asked Questions
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-xl">
+          <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-xl">
             Find answers to the most common questions about BizStock.
           </p>
         </motion.div>
 
         {/* FAQ List */}
-        <motion.div className="space-y-6" variants={containerVariants}>
+        <motion.div className="space-y-4 sm:space-y-6" variants={containerVariants}>
           {faqs.map((faq, index) => {
             const Icon = faq.icon;
             const isOpen = openIndex === index;
@@ -172,7 +192,7 @@ export const FaqSection: React.FC = () => {
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${index}`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0 pr-3">
                     <Icon className="w-5 h-5 text-primary flex-shrink-0" />
                     <span className="text-base sm:text-lg font-medium text-foreground group-hover:text-primary transition-colors">
                   {faq.question}
@@ -200,7 +220,7 @@ export const FaqSection: React.FC = () => {
                       variants={contentVariants}
                       className="overflow-hidden"
                     >
-                      <div className="pl-8 pr-2 pt-3 text-muted-foreground text-base leading-relaxed">
+                      <div className="pl-8 pr-2 pt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
                         {faq.answer}
                       </div>
                     </motion.div>

@@ -1,163 +1,195 @@
 'use client';
 
-import {motion} from "framer-motion";
-import {CheckCircle2} from "lucide-react";
+import {animate, motion, useInView} from "framer-motion";
+import {ArrowRight, Bot, Building2, CheckCircle2, Download, MessageCircle, Sparkles} from "lucide-react";
 import Link from "next/link";
-import React from "react";
-import {fadeInUp, staggerContainer} from "@/components/animate";
+import React, {useEffect, useRef, useState} from "react";
+import {Button} from "@/components/ui/button";
+import {GoogleDriveIcon} from "@/components/google-drive-icon";
+import {DOWNLOAD_WINDOWS, ENTERPRISE_CONTACT, TRIAL_DAYS} from "@/lib/site";
+
+const BUSINESS_PRICE = 2500;
+
+/** Counts up to `to` the first time it scrolls into view. */
+const CountUp = ({to}: { to: number }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, {once: true});
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, to, {duration: 1.2, ease: "easeOut", onUpdate: (v) => setValue(Math.round(v))});
+    return () => controls.stop();
+  }, [inView, to]);
+  return <span ref={ref}>{value.toLocaleString("en-US")}</span>;
+};
+
+type Plan = {
+  name: string;
+  tagline: string;
+  price: React.ReactNode;
+  period?: string;
+  features: React.ReactNode[];
+  cta: { label: string; href: string; icon: React.ElementType };
+  highlight?: boolean;
+  icon: React.ElementType;
+};
+
+const plans: Plan[] = [
+  {
+    name: "Free Trial",
+    icon: Sparkles,
+    tagline: "Try every feature on your own shop — no card needed.",
+    price: <>Rs <span className="font-mono">0</span></>,
+    period: `for ${TRIAL_DAYS} days`,
+    features: [
+      "Every feature unlocked",
+      "POS, inventory, invoices & reports",
+      "Starter AI Assistant credits",
+      "Keep your data when you upgrade",
+    ],
+    cta: {label: "Download & start trial", href: DOWNLOAD_WINDOWS, icon: Download},
+  },
+  {
+    name: "Business",
+    icon: Building2,
+    tagline: "Everything a growing shop needs, with your data safe off-site.",
+    price: <>Rs <span className="font-mono"><CountUp to={BUSINESS_PRICE}/></span></>,
+    period: "/ month",
+    highlight: true,
+    features: [
+      <span key="drive" className="flex items-center gap-1.5 font-medium">
+        Google Drive backup — connect your own account
+        <GoogleDriveIcon className="w-4 h-4 shrink-0"/>
+      </span>,
+      <span key="ai" className="flex items-center gap-1.5 font-medium">
+        Extra AI Assistant credits included
+        <Bot className="w-4 h-4 shrink-0 text-primary"/>
+      </span>,
+      "Read supplier bills into purchases",
+      "POS, inventory, batches & expiry",
+      "Customer & supplier ledgers, cash & bank",
+      "WhatsApp invoices, receipts & 50+ reports",
+      "Windows & Android, free updates",
+      "Support on WhatsApp",
+    ],
+    cta: {label: "Start free trial", href: DOWNLOAD_WINDOWS, icon: ArrowRight},
+  },
+  {
+    name: "Enterprise",
+    icon: MessageCircle,
+    tagline: "For chains, distributors and head offices with many branches.",
+    price: "Let's talk",
+    features: [
+      "Everything in Business",
+      "Multiple shops under one head office",
+      "More devices & branches",
+      "Higher AI Assistant credit volume",
+      "Data migration & on-site onboarding",
+      "Priority support & a custom deal",
+    ],
+    cta: {label: "Contact us for a deal", href: ENTERPRISE_CONTACT, icon: MessageCircle},
+  },
+];
 
 export const PricingSection = () => {
-  const plan = {
-    name: "Starter",
-    basePrice: 4900,
-    description: "Everything you need to kickstart and manage your business effectively.",
-    options: [
-      {
-        label: "1 Month",
-        discount: 10,
-        price: 4410,
-        monthlyPrice: 4410,
-        originalPrice: 4900,
-      },
-      {
-        label: "3 Months",
-        discount: 15,
-        price: 12465,
-        monthlyPrice: 12465 / 3,
-        originalPrice: 14700,
-      },
-      {
-        label: "6 Months",
-        discount: 25,
-        price: 22050,
-        monthlyPrice: 22050 / 6,
-        originalPrice: 29400,
-        best: true,
-      }
-    ],
-    features: [
-      "1 User Account (Sharing allowed, but not recommended for security reasons)",
-      "Real-time Inventory Tracking",
-      "POS / Receipts",
-      "Sales & Purchase Invoicing",
-      "Customer & Vendor Management",
-      "Basic Analytics Dashboard",
-      "Unlimited SKUs & Security",
-      "Cloud Backup & Sync",
-      "24/7 Support",
-    ],
-    note: "14-day free trial included. Registration fee applies after the trial based on your business type.",
-  };
-  
   return (
-    <section id="pricing" className="py-20">
-      <div className="container mx-auto px-4">
-        <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
-          initial={{opacity: 0, y: 20}}
-          whileInView={{opacity: 1, y: 0}}
-          viewport={{once: true}}
-          transition={{duration: 0.6}}
-        >
-          <h2 className="text-4xl font-bold mb-4 tracking-tight text-foreground">Starter Plan – Transparent & Flexible</h2>
-          <p className="text-muted-foreground">
-            Get started with powerful tools to run your business — no hidden fees, no surprises.
-          </p>
-        </motion.div>
-        
-        <motion.div
-          className="max-w-3xl mx-auto"
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{once: true}}
-        >
-          <motion.div
-            className="relative p-6 rounded-xl bg-background border border-card hover:shadow-xl hover:shadow-blue-500/30 transition-shadow"
-            variants={fadeInUp}
-            initial={{y: 20, opacity: 0}}
-            whileInView={{y: 0, opacity: 1}}
-            transition={{delay: 0.3, duration: 0.5}}
-          >
-            <h3 className="text-2xl font-bold mb-2">{plan.name} Plan</h3>
-            <p className="mb-6 text-muted-foreground">{plan.description}</p>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-              {plan.options.map((option, index) => (
-                <motion.div
-                  key={index}
-                  className={`relative p-4 border rounded-xl text-center transition-all ${option.best ? 'border-blue-600 border-2 shadow-md shadow-blue-500/20' : 'border-border'}`}
-                  whileHover={{
-                    y: -5,
-                    transition: {duration: 0.2}
-                  }}
-                  variants={fadeInUp}
-                >
-                  {option.best && (
-                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-background/70 text-foreground px-4 py-1 rounded-full text-xs font-medium">
-                      BEST VALUE
-                    </div>
-                  )}
-                  <p className="text-lg font-semibold mt-2">{option.label}</p>
-                  <div className="text-sm text-green-600">Rs{option.monthlyPrice.toLocaleString()}/mo</div>
-                  <div className="absolute top-2 right-2">
-                    <span className="bg-green-50 text-green-600 px-2 py-1 rounded-full text-sm font-medium">
-                      {option.discount}% OFF
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center mt-4">
-                    <p className="text-2xl font-bold">
-                      ₨{option.price.toLocaleString()}
-                    </p>
-                    {option.originalPrice && (
-                      <span className="text-foreground line-through text-sm">
-                        ₨{option.originalPrice.toLocaleString()}
-                      </span>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-            
-            <motion.ul
-              className="space-y-4 mb-6 md:ml-4"
-              variants={staggerContainer}
-              animate="animate"
-              initial={{y: 20, opacity: 0}}
-              whileInView={{y: 0, opacity: 1}}
-              transition={{delay: 0.3, duration: 0.5}}
+    <section id="pricing" className="py-16 sm:py-20 px-4 scroll-mt-20">
+      <motion.div
+        className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+        initial={{opacity: 0, y: 20}}
+        whileInView={{opacity: 1, y: 0}}
+        viewport={{once: true}}
+        transition={{duration: 0.6}}
+      >
+        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground">Simple, honest pricing</h2>
+        <p className="mt-4 text-base sm:text-lg text-muted-foreground">
+          One plan for your shop, now with Google Drive backup and more AI Assistant credits.
+          Bigger operation? We&apos;ll build a deal around you.
+        </p>
+      </motion.div>
+
+      <div className="grid gap-6 md:gap-5 md:grid-cols-3 items-stretch max-w-6xl mx-auto pt-3">
+        {plans.map((plan, i) => {
+          const Icon = plan.icon;
+          const CtaIcon = plan.cta.icon;
+          const external = plan.cta.href.startsWith("https://wa.me");
+          return (
+            <motion.div
+              key={plan.name}
+              initial={{opacity: 0, y: 30}}
+              whileInView={{opacity: 1, y: 0}}
+              viewport={{once: true, margin: "-60px"}}
+              transition={{delay: i * 0.12, duration: 0.5}}
+              whileHover={{y: -6}}
+              className={`relative flex flex-col rounded-3xl p-6 sm:p-7 border bg-background transition-shadow ${
+                plan.highlight
+                  ? "order-first md:order-none border-primary border-2 shadow-2xl shadow-blue-500/25 md:-my-3"
+                  : "hover:shadow-xl hover:shadow-blue-500/10"
+              }`}
             >
-              {plan.features.map((feature, i) => (
-                <motion.li
-                  key={i}
-                  className="flex items-center text-sm"
-                  variants={fadeInUp}
-                  initial={{y: 20, opacity: 0}}
-                  whileInView={{y: 0, opacity: 1}}
-                  transition={{delay: 0.3, duration: 0.5}}
-                >
-                  <CheckCircle2 className="w-5 h-5 mr-2 min-w-5 text-blue-600"/>
-                  {feature}
-                </motion.li>
-              ))}
-            </motion.ul>
-            
-            <p className="text-sm text-gray-500 mb-6 italic">
-              {plan.note}
-            </p>
-            
-            <Link href="https://app.bizstock.net/auth/register">
-              <motion.button
-                whileHover={{scale: 1.05}}
-                whileTap={{scale: 0.95}}
-                className="w-full px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+              {plan.highlight && (
+                <>
+                  <motion.div
+                    className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-r from-blue-500/0 via-blue-500/20 to-blue-500/0"
+                    animate={{opacity: [0.2, 0.8, 0.2]}}
+                    transition={{duration: 3, repeat: Infinity}}
+                  />
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary text-primary-foreground px-4 py-1 text-xs font-semibold whitespace-nowrap">
+                    Most popular · New perks
+                  </div>
+                </>
+              )}
+
+              <div className="relative flex items-center gap-2">
+                <Icon className="w-5 h-5 text-primary"/>
+                <h3 className="text-xl font-bold">{plan.name}</h3>
+              </div>
+              <p className="relative mt-2 text-sm text-muted-foreground min-h-10">{plan.tagline}</p>
+
+              <div className="relative mt-5 flex items-baseline gap-2 flex-wrap">
+                <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
+                {plan.period && <span className="text-sm text-muted-foreground">{plan.period}</span>}
+              </div>
+
+              <ul className="relative mt-6 space-y-3 flex-1">
+                {plan.features.map((feature, j) => (
+                  <motion.li
+                    key={j}
+                    initial={{opacity: 0, x: -10}}
+                    whileInView={{opacity: 1, x: 0}}
+                    viewport={{once: true}}
+                    transition={{delay: 0.2 + j * 0.05}}
+                    className="flex items-start gap-2 text-sm"
+                  >
+                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-blue-600"/>
+                    {feature}
+                  </motion.li>
+                ))}
+              </ul>
+
+              <Link
+                href={plan.cta.href}
+                className="relative mt-8"
+                {...(external ? {target: "_blank", rel: "noopener noreferrer"} : {})}
               >
-                Start Free Trial
-              </motion.button>
-            </Link>
-          </motion.div>
-        </motion.div>
+                <Button
+                  size="lg"
+                  variant={plan.highlight ? "default" : "outline"}
+                  className="w-full rounded-full"
+                >
+                  {plan.cta.label}
+                  <CtaIcon className="w-4 h-4"/>
+                </Button>
+              </Link>
+            </motion.div>
+          );
+        })}
       </div>
+
+      <p className="mt-8 text-center text-xs sm:text-sm text-muted-foreground">
+        Prices in Pakistani Rupees. Your {TRIAL_DAYS}-day trial carries straight into the Business plan — nothing to
+        set up again.
+      </p>
     </section>
   );
 };

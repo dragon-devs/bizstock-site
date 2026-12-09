@@ -63,7 +63,7 @@ export const SEOContentSection = () => {
       icon: BarChart2,
       iconColor: "text-red-600 bg-red-100",
       title: "Advanced Business Reports",
-      description: "Get comprehensive financial reports, export as PDF, CSV, or TXT, and gain real insights for smart decision making with printable formats ready."
+      description: "Profit by product, day reports per counter, stock valuation, buyers and 50+ more, exported as PDF or CSV, printed on A4 or your receipt printer, or shared on WhatsApp."
     },
     {
       icon: TrendingUp,
@@ -74,8 +74,8 @@ export const SEOContentSection = () => {
     {
       icon: Zap,
       iconColor: "text-indigo-600 bg-indigo-100",
-      title: "Lightning Fast Experience",
-      description: "Powered by Next.js and Zustand for seamless state management. Feels like an offline app fast, fluid, and reliable for daily use."
+      title: "Fast, Offline-Ready Experience",
+      description: "A real desktop and Android app that keeps selling even when the internet drops, with tabs, keyboard shortcuts and one search box that reaches every screen, setting and report."
     }
   ];
   
@@ -89,7 +89,7 @@ export const SEOContentSection = () => {
     >
       <div className="container mx-auto px-4 max-w-6xl">
         <motion.h2
-          className="text-4xl font-bold mb-12 text-center tracking-tight sm:text-5xl"
+          className="text-3xl font-bold mb-10 sm:mb-12 text-center tracking-tight sm:text-5xl"
           variants={itemVariants}
         >
           Why BizStock is Built for Real Business Needs
